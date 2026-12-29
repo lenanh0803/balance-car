@@ -1,4 +1,4 @@
-# ME6615 – Đề tài số 5: Robot Cân bằng Hai bánh Mini Tự học (TWSBR)
+# Robot Cân bằng Hai bánh Mini Tự học (TWSBR)
 ---
 
 ## 1. Môi trường & Phiên bản Thư viện (Reproducibility)
