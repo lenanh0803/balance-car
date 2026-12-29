@@ -1,8 +1,6 @@
 # ME6615 – Đề tài số 5: Robot Cân bằng Hai bánh Mini Tự học (TWSBR)
 ### Full-Stack Student Build (~605k VNĐ): Bond Graph · ROS 2 / Gazebo / Webots · Deep RL (PPO/SAC) · Safety Shield · ESP32 + GA25-370
 
-Kho mã nguồn, mô hình và tài liệu hoàn chỉnh cho Bài tập lớn học phần **ME6615 – Hệ thống Cơ điện tử Thông minh** (Nhóm 3 thành viên — cấu hình phần cứng mini $0.60\text{ kg}$, ~200k VNĐ/thành viên).
-
 ---
 
 ## 1. Môi trường & Phiên bản Thư viện (Reproducibility)
