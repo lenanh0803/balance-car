@@ -1,0 +1,15 @@
+{
+  "train_seeds": [
+    101,
+    102,
+    103
+  ],
+  "val_seed": 2026,
+  "sac_steps_per_seed": 45000,
+  "ppo_steps_per_seed": 120000,
+  "best_sac_val_return": 819.6231389254355,
+  "best_sac_source": "sac_seed103.zip",
+  "best_ppo_val_return": 840.0081832222019,
+  "best_ppo_source": "ppo_seed103.zip",
+  "elapsed_sec": 710.6
+}

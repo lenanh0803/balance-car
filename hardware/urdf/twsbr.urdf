@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+<!--
+  URDF Description for Mini Two-Wheeled Self-Balancing Robot (TWSBR - Student Budget Build)
+  ME6615 - Topic 5: 2x GA25-370 12V 280RPM + TB6612FNG + ESP32 DevKit V1 + 3x 18650
+  All physical parameters match config/robot_params.yaml (0.60 kg unloaded, 130x70x160 mm)
+-->
+<robot name="twsbr_mini_me6615">
+
+  <material name="frame_white">
+    <color rgba="0.90 0.92 0.96 0.95"/>
+  </material>
+  <material name="rubber_black">
+    <color rgba="0.12 0.12 0.12 1.0"/>
+  </material>
+  <material name="metal_silver">
+    <color rgba="0.72 0.74 0.78 1.0"/>
+  </material>
+  <material name="cell_blue">
+    <color rgba="0.15 0.45 0.85 1.0"/>
+  </material>
+
+  <!-- Base link centered on wheel axle (x=0, y=0, z=0) -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0 0.0 0.082" rpy="0 0 0"/>
+      <mass value="0.50"/>
+      <!-- I_xx (roll), I_yy (pitch=0.00145), I_zz (yaw=0.00095) about CoM -->
+      <inertia ixx="0.00195" ixy="0.0" ixz="0.0"
+               iyy="0.00145" iyz="0.0"
+               izz="0.00095"/>
+    </inertial>
+
+    <!-- Tier 1 plate (bottom deck - GA25-370 + TB6612FNG + Mini360) -->
+    <visual name="tier1_plate">
+      <origin xyz="0 0 0.020" rpy="0 0 0"/>
+      <geometry><box size="0.070 0.130 0.005"/></geometry>
+      <material name="frame_white"/>
+    </visual>
+    <!-- Tier 2 plate (middle deck - ESP32 DevKit V1 + MPU6050) -->
+    <visual name="tier2_plate">
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+      <geometry><box size="0.070 0.130 0.005"/></geometry>
+      <material name="frame_white"/>
+    </visual>
+    <!-- Tier 3 plate (top deck - 3x 18650 pack + payload bay +250g) -->
+    <visual name="tier3_plate">
+      <origin xyz="0 0 0.135" rpy="0 0 0"/>
+      <geometry><box size="0.070 0.130 0.005"/></geometry>
+      <material name="frame_white"/>
+    </visual>
+    <!-- 3x 18650 Battery Pack -->
+    <visual name="battery_3s18650">
+      <origin xyz="0 0 0.148" rpy="0 0 0"/>
+      <geometry><box size="0.056 0.070 0.020"/></geometry>
+      <material name="cell_blue"/>
+    </visual>
+    <!-- Two GA25-370 Motors (diameter 25 mm, length 54 mm) -->
+    <visual name="motor_left">
+      <origin xyz="0 0.036 0.0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0125" length="0.054"/></geometry>
+      <material name="metal_silver"/>
+    </visual>
+    <visual name="motor_right">
+      <origin xyz="0 -0.036 0.0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0125" length="0.054"/></geometry>
+      <material name="metal_silver"/>
+    </visual>
+
+    <collision name="chassis_collision">
+      <origin xyz="0 0 0.085" rpy="0 0 0"/>
+      <geometry><box size="0.070 0.130 0.155"/></geometry>
+    </collision>
+  </link>
+
+  <!-- IMU Link (MPU6050 mounted near wheel axle) -->
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.004"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.020 0.016 0.003"/></geometry>
+      <material name="cell_blue"/>
+    </visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.0 0.0 0.032" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Left Wheel (65 mm diameter, 24 mm width) -->
+  <link name="left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <mass value="0.050"/>
+      <inertia ixx="1.56e-5" ixy="0" ixz="0"
+               iyy="1.56e-5" iyz="0"
+               izz="2.64e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.024"/></geometry>
+      <material name="rubber_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.024"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0.0 0.075 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.001" friction="0.003"/>
+    <limit effort="0.60" velocity="32.0"/>
+  </joint>
+
+  <!-- Right Wheel -->
+  <link name="right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <mass value="0.050"/>
+      <inertia ixx="1.56e-5" ixy="0" ixz="0"
+               iyy="1.56e-5" iyz="0"
+               izz="2.64e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.024"/></geometry>
+      <material name="rubber_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.024"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0.0 -0.075 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.001" friction="0.003"/>
+    <limit effort="0.60" velocity="32.0"/>
+  </joint>
+
+  <gazebo reference="left_wheel_link"><mu1>1.1</mu1><mu2>1.1</mu2></gazebo>
+  <gazebo reference="right_wheel_link"><mu1>1.1</mu1><mu2>1.1</mu2></gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>200</update_rate>
+      <topic>/twsbr/imu</topic>
+      <imu>
+        <angular_velocity>
+          <y><noise type="gaussian"><mean>0.0</mean><stddev>0.005</stddev></noise></y>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0.0</mean><stddev>0.035</stddev></noise></x>
+          <z><noise type="gaussian"><mean>0.0</mean><stddev>0.035</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/twsbr/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
+      <joint_name>left_wheel_joint</joint_name>
+    </plugin>
+    <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+</robot>

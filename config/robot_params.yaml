@@ -1,0 +1,67 @@
+# =============================================================================
+# Central Physical & Control Parameters for Mini TWSBR (ME6615 - Project Topic 5)
+# Student Budget Build (~605k VND): 2x GA25-370 12V 280RPM + TB6612FNG + ESP32 + 3x18650
+# Single source of truth for CAD/URDF, Bond Graph, Simulation, RL, and ESP32.
+# =============================================================================
+
+robot:
+  name: "twsbr_mini_me6615"
+  gravity: 9.81                     # m/s^2
+
+  # Body (Mini 3-tier Formex/Mica chassis 130x70x160 mm + ESP32 + 3x18650 + motor stators)
+  body:
+    mass: 0.50                      # M_p [kg]
+    com_height: 0.082               # l [m] (distance from wheel axle to body CoM)
+    inertia_pitch: 0.00145          # I_p [kg*m^2] (about CoM, pitch axis Y)
+    inertia_yaw: 0.00095            # I_pz [kg*m^2] (about Z axis)
+    width: 0.130                    # [m]
+    depth: 0.070                    # [m]
+    height: 0.160                   # [m]
+    damping_pitch: 0.0008           # b_p [N*m*s/rad]
+
+  # Wheels (2x 65 mm rubber tires + 4 mm brass hex couplers)
+  wheels:
+    count: 2
+    radius: 0.0325                  # r [m]
+    track_width: 0.150              # d_w [m]
+    mass_single: 0.050              # m_w [kg]
+    inertia_single: 2.64e-5         # I_w1 = 0.5 * m_w * r^2 [kg*m^2]
+    damping_single: 0.0010          # b_w1 [N*m*s/rad] (bearing + rolling friction)
+
+  # Actuators (2x GA25-370 12V 280 RPM DC Geared Motors + 11 PPR Hall Encoders)
+  motor:
+    voltage_nominal: 11.1           # U_max [V] (3x 18650 nominal)
+    voltage_max_full: 12.6          # [V] (3x 18650 fully charged)
+    voltage_cutoff: 9.9             # [V] (3.3V/cell safety cutoff via ADC divider)
+    armature_resistance: 6.5        # R_a [Ohm] (stall ~1.85A @ 12V -> safe for TB6612FNG)
+    armature_inductance: 0.0020     # L_a [H]
+    torque_constant: 0.0118         # K_t [N*m/A] (motor shaft, before gearbox)
+    back_emf_constant: 0.0118       # K_e [V*s/rad]
+    gear_ratio: 34.0                # N (34:1 metal gearbox -> ~285 RPM @ 12V)
+    gear_efficiency: 0.78           # eta_g
+    rotor_inertia: 1.2e-6           # J_m [kg*m^2] (before gearbox)
+    motor_damping: 8.0e-7           # b_m [N*m*s/rad] (before gearbox)
+    pwm_deadzone_v: 0.45            # [V] (static friction deadzone on real hardware)
+
+  # Sensors (MPU6050 GY-521 + 2x Hall Quadrature Encoders + 33k/10k ADC Battery Divider)
+  sensors:
+    sample_rate_hz: 200.0           # f_s [Hz]
+    dt: 0.005                       # T_s [s]
+    encoder_cpr_wheel: 1496         # 11 PPR * 4 (quad) * 34 (gear)
+    imu_angle_noise_std: 0.0035     # [rad] (~0.2 deg accel pitch noise)
+    imu_gyro_noise_std: 0.0050      # [rad/s] (~0.29 deg/s gyro white noise)
+    imu_gyro_bias_std: 0.0080       # [rad/s] (slowly varying gyro bias)
+    control_delay_steps: 1          # 1 step = 5 ms realistic sensor+compute latency
+
+safety:
+  theta_warn_rad: 0.314159          # 18 deg -> supervisory shield monitors / LQR fallback
+  theta_fail_rad: 0.785398          # 45 deg -> hard E-Stop cutoff
+  du_max_per_step: 3.5              # Max voltage slew rate [V per 5 ms step]
+  vbat_min_v: 9.9                   # Low-battery hard cutoff [V]
+  imu_timeout_ms: 50                # Watchdog timeout [ms]
+
+seed:
+  global_seed: 42
+  rl_train_seeds: [101, 102, 103]
+  val_seed: 2026
+  test_seed: 9999

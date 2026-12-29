@@ -1,0 +1,11 @@
+# Kịch bản Video Demo (2 – 5 phút) – Đồ án ME6615 (Đề tài số 5)
+
+> **Mục tiêu:** Thời lượng **3 phút 45 giây** (chuẩn 1080p, 30 fps), trình diễn rõ ràng cả **mô phỏng vòng kín ROS 2 / Webots** lẫn **thực nghiệm phần cứng ESP32**, nhấn mạnh vai trò thực sự của AI (RL PPO/SAC) và Lớp bảo vệ an toàn (Safety Shield).
+
+| Thời gian | Phân cảnh | Hình ảnh quay / màn hình | Lời thuyết minh ngắn gọn |
+| :---: | :--- | :--- | :--- |
+| **0:00 – 0:30** | **1. Giới thiệu bài toán & Kiến trúc** | Slide tiêu đề + Ảnh 3D URDF & Robot mini thật (~605k) trên bàn lab + Sơ đồ Bond Graph (`twsbr_bond_graph.svg`) | Giới thiệu bài toán con lắc ngược hai bánh TWSBR mini ($0.60\text{ kg}$), 3 luồng hệ thống, động cơ GA25-370 + ESP32 DevKit V1 + Bond Graph R4. |
+| **0:30 – 1:15** | **2. Kiểm chứng Mô hình & Cảm biến** | Chiếu `fig01_bond_graph_validation.png` & `fig02_sensor_kalman_filter.png` + mở 3D Webots/Gazebo ở góc nghiêng $10^\circ$ | Chứng minh sai lệch BG5 vs EL4 $< 0.01^\circ$, Kalman Filter giảm nhiễu góc xuống $0.08^\circ$ và ước lượng chính xác độ trôi gyro. |
+| **1:15 – 2:30** | **3. So sánh Vòng kín SIL (PID vs LQR vs MPC vs RL+Shield)** | Quay màn hình chạy Webots/ROS 2 (hoặc chạy trực tiếp `run_benchmarks.py` + đồ thị `fig04`, `fig05`):<br>• Kịch bản T2: xung lực $1.2\text{ N}$<br>• Kịch bản T3: tăng tải $+50\%$ (+250 g OOD)<br>• Kịch bản T4: bám vị trí $0 \to 1\text{ m} \to 0\text{ m}$ | Chỉ rõ RL (PPO + Domain Randomization) hồi phục mượt, không vọt lố; làm nổi bật thời điểm **Safety Shield Mức 2** kích hoạt bảo vệ ở vùng biên $|\theta| \ge 18^\circ$. |
+| **2:30 – 3:30** | **4. Demo Thực tế trên Robot Mini ESP32** | Quay camera điện thoại + chèn góc nhỏ cửa sổ terminal `udp_logger.py`:<br>• Chuyển nút Mode: `0 (PID)` → `1 (LQR)` → `2 (RL PPO)`<br>• Đẩy tay ngang chứng minh tự hồi phục<br>• Đặt vật tải $+250\text{ g}$ (chai nước nhỏ) lên tầng đỉnh<br>• Nghiêng quá $45^\circ$ kích hoạt **E-Stop Mức 3** (còi kêu, motor cắt trong $< 20\text{ ms}$) | Chứng minh mạng Actor RL `rl_policy.h` (18.5 KB Flash) chạy suy luận thực tế trên ESP32 $< 0.5\text{ ms}$ ở 200 Hz, khẳng định tính khả thi Sim-to-Real trên phần cứng giá rẻ ~605k. |
+| **3:30 – 3:45** | **5. Kết luận** | Bảng tổng hợp kết quả định lượng (7/7 yêu cầu Q1–Q7 đạt) + QR/link GitHub | Tóm tắt đóng góp chính của nhóm 3 thành viên và lời cảm ơn hội đồng. |

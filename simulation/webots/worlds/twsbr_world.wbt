@@ -1,0 +1,152 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  title "ME6615 Topic 5 - Mini Student TWSBR (GA25-370, 0.60 kg)"
+  basicTimeStep 5
+  FPS 60
+}
+Viewpoint {
+  orientation -0.22 0.34 0.91 1.65
+  position 0.42 -0.68 0.32
+  follow "twsbr_mini_me6615"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 5 5
+  floorTileSize 0.5 0.5
+}
+Robot {
+  translation 0 0 0.034
+  rotation 0 1 0 0.1745
+  name "twsbr_mini_me6615"
+  controller "twsbr_controller"
+  children [
+    InertialUnit {
+      translation 0 0 0.032
+      name "imu"
+    }
+    Gyro {
+      translation 0 0 0.032
+      name "gyro"
+    }
+    Transform {
+      translation 0 0 0.085
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.90 0.96
+            roughness 0.5
+          }
+          geometry Box {
+            size 0.07 0.13 0.155
+          }
+        }
+      ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 0.075 0
+        dampingConstant 0.001
+      }
+      device [
+        RotationalMotor {
+          name "left_wheel_motor"
+          maxTorque 0.60
+          maxVelocity 32
+        }
+        PositionSensor {
+          name "left_wheel_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0 0.075 0
+        rotation 1 0 0 1.5708
+        name "left_wheel"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.12 0.12
+              roughness 0.85
+            }
+            geometry Cylinder {
+              height 0.024
+              radius 0.0325
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          height 0.024
+          radius 0.0325
+        }
+        physics Physics {
+          density -1
+          mass 0.050
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 -0.075 0
+        dampingConstant 0.001
+      }
+      device [
+        RotationalMotor {
+          name "right_wheel_motor"
+          maxTorque 0.60
+          maxVelocity 32
+        }
+        PositionSensor {
+          name "right_wheel_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0 -0.075 0
+        rotation 1 0 0 1.5708
+        name "right_wheel"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.12 0.12
+              roughness 0.85
+            }
+            geometry Cylinder {
+              height 0.024
+              radius 0.0325
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          height 0.024
+          radius 0.0325
+        }
+        physics Physics {
+          density -1
+          mass 0.050
+        }
+      }
+    }
+  ]
+  boundingObject Transform {
+    translation 0 0 0.085
+    children [
+      Box {
+        size 0.07 0.13 0.155
+      }
+    ]
+  }
+  physics Physics {
+    density -1
+    mass 0.50
+    centerOfMass [ 0 0 0.082 ]
+    inertiaMatrix [ 0.00195 0.00145 0.00095 0 0 0 ]
+  }
+}
